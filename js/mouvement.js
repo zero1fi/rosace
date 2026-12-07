@@ -20,6 +20,9 @@ function mouvement(t) {
   // --- Barre : se resserre dès qu'on descend ---
   const barre = document.querySelector('.barre');
   const surScroll = () => barre.classList.toggle('defile', scrollY > 40);
+  const mesure = () => barre.style.setProperty('--nav', document.getElementById('menu').offsetWidth + 'px');
+  addEventListener('resize', mesure);
+  if (innerWidth > 960) mesure();
   addEventListener('scroll', surScroll, { passive: true });
   surScroll();
 

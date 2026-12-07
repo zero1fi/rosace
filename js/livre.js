@@ -10,6 +10,8 @@ function grandLivre(t) {
     eglises: [p('M50 4V24') + p('M42 12H58') + p('M50 24L30 46V92H70V46Z') + p('M30 62L10 72V92H30') + p('M70 62L90 72V92H70') + p('M42 92V76a8 8 0 0 1 16 0V92') + rond(50, 55, 7), i => [i % 2 ? '3em,0' : '-3em,0']],
     'ancien-testament': [p('M12 90V36a18 18 0 0 1 36 0V90Z') + p('M52 90V36a18 18 0 0 1 36 0V90Z') + [42, 54, 66, 78].map(y => p(`M22 ${y}H38`) + p(`M62 ${y}H78`)).join(''), () => ['0,-2.2em']],
     'nouveau-testament': [p('M6 50C28 14 64 16 94 76') + p('M6 50C28 86 64 84 94 24') + rond(26, 46, 2.5), i => [`-1.6em,${(Math.sin(i * .9) * 1.6).toFixed(2)}em`]],
+    plan: [p('M14 94C60 92 84 78 62 64S14 52 34 38S60 26 62 22') + p('M62 22V2L84 9L62 16') + rond(62, 64, 3) + rond(34, 38, 3), i => [i % 2 ? '1.6em,1.2em' : '-1.6em,1.2em']],
+    prieres: [p('M50 6C64 22 66 32 58 40C54 44 46 44 42 40C34 32 42 20 50 6Z') + p('M50 34V50') + p('M36 50H64V92H36Z') + p('M24 92H76'), () => ['0,1.6em']],
     reperes: [p('M88 8C50 12 24 40 18 88C50 78 82 54 88 8Z') + p('M10 96C28 66 48 42 74 24'), i => [`${((i * 37) % 11 - 5) * .7}em,${((i * 53) % 9 - 4) * .7}em`, `${(i * 29) % 80 - 40}deg`]]
   };
   let pris = false, partir = null;
@@ -42,7 +44,7 @@ function grandLivre(t) {
       document.head.append(s);
     } else { const l = document.createElement('link'); l.rel = 'prefetch'; l.href = a.href; document.head.append(l); }
 
-    const { id, img, grand, cadre, livre, cuir } = a.dataset, [dessin, entree] = STYLE[id], d = t.pages[id];
+    const { id, img, grand, cadre, livre, cuir, style, titre, lead: resume, lettre, note } = a.dataset, [dessin, entree] = STYLE[style || id], d = titre ? { h1: titre, lead: resume } : t.pages[id];
     const typo = s => s.replace(/(\p{L})'(?=\p{L})/gu, '$1’').replace(/ ([:;!?»])/g, ' $1');
     const mots = s => typo(s).split(' ').map(m => `<span>${m}</span>`).join(' ');
     const etroit = innerWidth < 700, L = Math.round(etroit ? Math.min(innerWidth * .84, innerHeight * .56) : Math.min(innerWidth * .41, innerHeight * .58, 560));
@@ -51,7 +53,7 @@ function grandLivre(t) {
     fond.setAttribute('aria-hidden', 'true');
     fond.style.setProperty('--c', cuir); fond.style.setProperty('--L', L + 'px');
     const feuille = v => `<div class="gl-feuille"><div class="gl-recto"></div><div class="gl-verso">${v}</div></div>`;
-    const gauche = grand ? `<div class="gl-tableau"><img src="${grand}" alt="" style="object-position:${cadre}"></div>` : `<div class="gl-abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXY'].map(l => `<span>${l}</span>`).join('')}</div>`;
+    const gauche = grand ? `<div class="gl-tableau"><img src="${grand}" alt="" style="object-position:${cadre}"></div>` : lettre ? `<div class="gl-lettrine">${lettre}<small>${note}</small></div>` : `<div class="gl-abc">${[...'ABCDEFGHIJKLMNOPQRSTUVWXY'].map(l => `<span>${l}</span>`).join('')}</div>`;
     fond.innerHTML = `<div class="gl-nuit"></div><div class="gl-vol"><div class="gl"><div class="gl-dos"></div><div class="gl-bloc"><div class="gl-texte"><svg viewBox="0 0 100 100">${dessin}</svg><div class="gl-titre">${mots(d.h1)}</div><div class="gl-lead">${mots(d.lead)}</div></div></div>${feuille(gauche)}${feuille('')}${feuille('')}<div class="gl-plat"><div class="gl-face">${img ? `<img src="${img}" alt="">` : Schemas.logo()}<b>${livre}</b></div><div class="gl-garde"></div></div></div></div>`;
     document.body.append(fond);
     racine.classList.add('lecture'); window.defile?.stop();
