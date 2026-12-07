@@ -5,8 +5,7 @@ T.fr.pages.questions = {
   h1: "Les questions qui fâchent", lead: "Celles qu'on n'ose pas poser à l'église. Ici, on répond franchement, et on le dit quand personne ne sait.",
   pose: "Ta question n'est pas là ?", poseTxt: "Pose-la dans la bulle, ou à un prêtre ou un pasteur : ils en ont entendu d'autres.", poseBtn: "Poser ma question",
   body: "[[questions]]",
-  groupes: [
-    ["Pourquoi le mal ?", "La plus vieille des questions. La Bible elle-même la pose à Dieu, parfois en criant.", [
+  liste: [
       ["toutpuissant", "Si Dieu contrôle tout, pourquoi n'a-t-il pas créé un monde sans mal ?", "Pour les chrétiens, il peut tout, mais il ne pilote pas tout : il a voulu un monde libre. Ça explique une partie du mal, pas tout.",
         `<p><b>La guerre, la haine, la mentalité des gens.</b> Dieu aurait pu nous programmer pour être gentils. Mais un robot qui dit « je t'aime » n'aime personne. Créer des êtres capables d'aimer, c'est en créer qui peuvent refuser. Même en pouvant tout, forcer quelqu'un à aimer librement n'a pas de sens : c'est comme dessiner un carré rond.</p><p><b>Le cancer, les séismes.</b> Là, la liberté ne suffit pas, car personne ne choisit un cancer. On peut dire que le monde suit des lois stables, et qu'elles ont deux faces : les cellules qui se divisent te font grandir et guérir, mais une erreur peut donner un cancer. Les plaques qui bougent aident la Terre à rester habitable, et elles tremblent.</p><p><b>Dieu n'aurait pas pu faire d'autres lois ?</b> Peut-être. La Bible dit que le monde n'est pas comme Dieu le veut : il est blessé, et pas terminé. Paul le compare à une femme qui accouche, dans la douleur et pas encore au bout. Les chrétiens attendent justement ce monde sans mal. Pourquoi pas tout de suite, et pourquoi à ce prix ? Personne ne le sait. Pour beaucoup d'athées, c'est la meilleure raison de ne pas croire, et il faut la prendre au sérieux.</p><p><b>Alors pourquoi croire quand même ?</b> Parce que, pour les chrétiens, Dieu n'est pas resté à regarder. En Jésus, il a pris notre place : trahi, torturé, tué. Il n'a pas expliqué la souffrance, il l'a traversée, et Pâques promet qu'elle ne gagnera pas. En attendant, soigner, protéger et faire la paix, c'est déjà se battre de son côté.</p>`,
         [["ROM", 8, 20, 22], ["DEU", 30, 19, 19], ["JOB", 38, 1, 4], ["REV", 21, 3, 5]]],
@@ -27,8 +26,7 @@ T.fr.pages.questions = {
         [["MAT", 13, 24, 30], ["PSA", 94, 3, 6], ["MIC", 6, 8, 8]]],
       ["silence", "Pourquoi Dieu ne répond pas quand je prie ?", "Il ne fait pas tout ce qu'on lui demande, et son silence peut faire mal, même aux plus grands saints.",
         `<p>Mère Teresa a vécu des dizaines d'années sans rien ressentir en priant. Jésus lui-même a demandé d'échapper à la croix, et ça ne s'est pas passé comme ça.</p><p>Prier n'est pas passer commande. C'est parler à quelqu'un. Parfois la réponse est oui, parfois elle vient autrement : une force, une rencontre, une paix. Parfois on ne voit rien, et il est honnête de le dire.</p><p>Si ta prière n'a pas marché, ce n'est pas que tu manques de foi. Ne laisse personne te dire ça.</p>`,
-        [["LUK", 22, 42, 42], ["PSA", 13, 1, 2], ["2CO", 12, 8, 9]]]]],
-    ["Dieu et la science", "Faut-il choisir entre son cerveau et sa foi ? La plupart des Églises répondent non.", [
+        [["LUK", 22, 42, 42], ["PSA", 13, 1, 2], ["2CO", 12, 8, 9]]],
       ["existe", "Comment savoir si Dieu existe ?", "On ne peut pas le prouver comme un théorème. On ne peut pas non plus prouver le contraire.",
         `<p>Les croyants avancent des raisons : il y a quelque chose plutôt que rien, l'univers suit des lois qu'on peut comprendre, nous sentons que certaines choses sont vraiment mal. Les athées répondent à chacune. Le débat dure depuis plus de deux mille ans.</p><p>La plupart des gens qui croient n'ont pas été convaincus par un argument. Ils ont fait une expérience : une prière, une rencontre, une beauté. C'est un peu comme la confiance en un ami : il y a des raisons, et à un moment on se lance.</p>`,
         [["ROM", 1, 20, 20], ["JER", 29, 13, 13]]],
@@ -43,8 +41,7 @@ T.fr.pages.questions = {
         [["PSA", 90, 2, 2], ["EXO", 3, 14, 14]]],
       ["preuve", "Jésus a-t-il vraiment existé ? Et ressuscité ?", "Existé, oui : presque tous les historiens sont d'accord. Ressuscité, c'est une question de foi.",
         `<p>Des auteurs non chrétiens parlent de lui, comme Tacite et Flavius Josèphe. Son baptême et sa crucifixion sont très bien établis.</p><p>Pour la résurrection, l'histoire constate trois choses : ses disciples, d'abord dispersés, ont été convaincus de l'avoir vu vivant, ils l'ont dit très tôt, et certains en sont morts. Hallucination, légende, ou vérité ? Là, chacun doit se prononcer.</p>`,
-        [["1CO", 15, 3, 8], ["LUK", 1, 1, 4]]]]],
-    ["L'Église et ses fautes", "Des chrétiens ont fait des choses terribles. Le cacher serait mentir.", [
+        [["1CO", 15, 3, 8], ["LUK", 1, 1, 4]]],
       ["croisades", "Et les croisades, l'Inquisition ?", "Ce furent de vraies violences, commises au nom de Dieu. Elles trahissent l'Évangile.",
         `<p>En 1099, des croisés prennent Jérusalem et massacrent une grande partie des habitants, musulmans et juifs. Plus tard, l'Inquisition juge les gens pour leur foi ; certains sont torturés ou brûlés. Des chrétiens ont aussi pratiqué l'esclavage et persécuté les Juifs pendant des siècles.</p><p>Le contexte aide à comprendre : la religion et le pouvoir étaient mêlés, et l'époque était brutale. Il n'excuse pas. En l'an 2000, le pape Jean-Paul II a demandé pardon publiquement.</p><p>Des chrétiens se sont aussi levés contre ces crimes, comme Las Casas, qui a défendu les Indiens d'Amérique, ou Wilberforce contre la traite.</p>`,
         [["MAT", 5, 44, 44], ["LUK", 9, 54, 55]]],
@@ -57,10 +54,6 @@ T.fr.pages.questions = {
       ["hypocrites", "Pourquoi tant de croyants sont-ils hypocrites ?", "Parce que croire ne rend pas parfait. Jésus a détesté l'hypocrisie plus que personne.",
         `<p>Ses colères les plus fortes visent des gens très religieux, qui jugent les autres et ne font pas ce qu'ils disent. Si un chrétien méprisant t'a dégoûté de Dieu, Jésus est plutôt de ton côté.</p><p>On compare parfois l'Église à un hôpital : on y trouve des malades, c'est normal. Ça ne marche que si chacun sait qu'il en est un.</p>`,
         [["MAT", 23, 27, 28], ["MAT", 7, 3, 5]]],
-      ["violente", "La Bible est violente, non ?", "Oui, par endroits. On y trouve des massacres, de l'esclavage, et des lois qui nous choquent.",
-        `<p>Elle raconte l'histoire d'un peuple ancien, avec les mœurs de son temps, et elle ne donne pas tout en exemple. Certains passages restent durs : Dieu y semble ordonner la guerre. Les chrétiens ne sont pas d'accord sur la façon de les lire.</p><p>Leur règle est de lire tout le reste à la lumière de Jésus, qui refuse la violence. « Œil pour œil » limitait déjà la vengeance à l'époque. Lui va plus loin : aime ton ennemi.</p>`,
-        [["MAT", 5, 38, 39], ["HOS", 6, 6, 6]]]]],
-    ["Et moi ?", "Les questions qu'on tape le soir, tout seul.", [
       ["pardon", "J'ai fait quelque chose de grave. Dieu peut-il me pardonner ?", "Oui. Les chrétiens croient qu'aucune faute n'est trop grande.",
         `<p>Pierre a renié Jésus, Paul a fait emprisonner des innocents. Ils sont devenus les deux piliers de l'Église. Au brigand crucifié à côté de lui, Jésus promet le paradis.</p><p>Être pardonné n'efface pas les conséquences. Si tu as blessé quelqu'un, répare ce que tu peux. Si c'est un délit ou si quelqu'un est en danger, parles-en à un adulte ou à un avocat. Et toi aussi, il faudra que tu te pardonnes.</p>`,
         [["LUK", 23, 42, 43], ["1JN", 1, 9, 9]]],
@@ -78,7 +71,7 @@ T.fr.pages.questions = {
         [["ROM", 8, 38, 39], ["PSA", 34, 18, 18]], ["3114"]],
       ["religions", "Et les autres religions ? Seuls les chrétiens sont sauvés ?", "Les Églises ne répondent pas toutes pareil.",
         `<p>Pour l'Église catholique, quelqu'un qui ne connaît pas Jésus mais cherche Dieu et suit sa conscience peut être sauvé. Beaucoup d'évangéliques pensent qu'il faut avoir cru en Jésus. D'autres laissent la question à Dieu.</p><p>Tous croient que Jésus est le chemin. Ça n'empêche pas de respecter un ami musulman, juif ou athée, d'apprendre de lui, et de ne jamais le forcer.</p>`,
-        [["JHN", 14, 6, 6], ["ROM", 2, 14, 15], ["1PE", 3, 15, 15]]]]]]
+        [["JHN", 14, 6, 6], ["ROM", 2, 14, 15], ["1PE", 3, 15, 15]]]]
 };
 
 T.en.nav.questions = "Questions";
@@ -87,8 +80,7 @@ T.en.pages.questions = {
   h1: "The hard questions", lead: "The ones people don't dare ask in church. Here you get a straight answer, and we say so when nobody knows.",
   pose: "Your question isn't here?", poseTxt: "Ask it in the chat bubble, or ask a priest or a pastor: they've heard worse.", poseBtn: "Ask my question",
   body: "[[questions]]",
-  groupes: [
-    ["Why is there evil?", "The oldest question of all. The Bible itself puts it to God, sometimes shouting.", [
+  liste: [
       ["toutpuissant", "If God controls everything, why didn't he make a world without evil?", "For Christians, he can do anything but doesn't steer everything: he wanted a free world. That explains some of the evil, not all of it.",
         `<p><b>War, hatred, the way people are.</b> God could have programmed us to be nice. But a robot that says "I love you" loves no one. To make beings who can love is to make beings who can refuse. Even for someone who can do anything, forcing a person to love freely makes no sense: it's like drawing a round square.</p><p><b>Cancer, earthquakes.</b> Here freedom isn't enough, because nobody chooses cancer. You can say the world follows steady laws, and they cut both ways: dividing cells let you grow and heal, but one error can cause cancer. Moving plates help keep the Earth habitable, and they shake.</p><p><b>Couldn't God have made other laws?</b> Perhaps. The Bible says the world isn't as God wants it: it is wounded, and unfinished. Paul compares it to a woman giving birth, in pain and not there yet. A world without evil is exactly what Christians are waiting for. Why not straight away, and why at this price? Nobody knows. For many atheists it is the best reason not to believe, and it deserves to be taken seriously.</p><p><b>So why believe anyway?</b> Because, for Christians, God didn't just stand by and watch. In Jesus he took our place: betrayed, tortured, killed. He didn't explain suffering, he went through it, and Easter promises it won't win. Until then, healing, protecting and making peace is already fighting on his side.</p>`,
         [["ROM", 8, 20, 22], ["DEU", 30, 19, 19], ["JOB", 38, 1, 4], ["REV", 21, 3, 5]]],
@@ -109,8 +101,7 @@ T.en.pages.questions = {
         [["MAT", 13, 24, 30], ["PSA", 94, 3, 6], ["MIC", 6, 8, 8]]],
       ["silence", "Why doesn't God answer my prayers?", "He doesn't do everything we ask, and his silence can hurt, even for great saints.",
         `<p>Mother Teresa went decades without feeling anything when she prayed. Jesus himself asked to be spared the cross, and it didn't go that way.</p><p>Praying isn't placing an order. It is talking to someone. Sometimes the answer is yes, sometimes it comes differently: strength, a meeting, peace. Sometimes you see nothing at all, and it's honest to say so.</p><p>If your prayer didn't work, it isn't because you lack faith. Don't let anyone tell you that.</p>`,
-        [["LUK", 22, 42, 42], ["PSA", 13, 1, 2], ["2CO", 12, 8, 9]]]]],
-    ["God and science", "Do you have to choose between your brain and your faith? Most Churches say no.", [
+        [["LUK", 22, 42, 42], ["PSA", 13, 1, 2], ["2CO", 12, 8, 9]]],
       ["existe", "How can we know if God exists?", "You can't prove it like a theorem. You can't prove the opposite either.",
         `<p>Believers give reasons: there is something rather than nothing, the universe follows laws we can understand, we sense that some things are truly wrong. Atheists have a reply to each. The debate is over two thousand years old.</p><p>Most people who believe weren't won over by an argument. Something happened to them: a prayer, a meeting, a moment of beauty. It's a bit like trusting a friend: there are reasons, and at some point you take the step.</p>`,
         [["ROM", 1, 20, 20], ["JER", 29, 13, 13]]],
@@ -125,8 +116,7 @@ T.en.pages.questions = {
         [["PSA", 90, 2, 2], ["EXO", 3, 14, 14]]],
       ["preuve", "Did Jesus really exist? And rise from the dead?", "He existed: nearly all historians agree. Whether he rose is a matter of faith.",
         `<p>Non-Christian authors mention him, such as Tacitus and Josephus. His baptism and crucifixion are very well established.</p><p>On the resurrection, history can note three things: his scattered disciples became convinced they had seen him alive, they said so very early, and some died for it. Hallucination, legend or truth? That is for each person to decide.</p>`,
-        [["1CO", 15, 3, 8], ["LUK", 1, 1, 4]]]]],
-    ["The Church and its wrongs", "Christians have done terrible things. Hiding it would be lying.", [
+        [["1CO", 15, 3, 8], ["LUK", 1, 1, 4]]],
       ["croisades", "What about the Crusades and the Inquisition?", "They were real violence, done in God's name. They betray the Gospel.",
         `<p>In 1099, crusaders took Jerusalem and massacred much of its population, Muslim and Jewish. Later the Inquisition put people on trial for their beliefs; some were tortured or burned. Christians also kept slaves and persecuted Jews for centuries.</p><p>Context helps us understand: religion and power were tangled together, and the times were brutal. It is no excuse. In 2000, Pope John Paul II publicly asked for forgiveness.</p><p>Christians also stood up against these crimes, such as Las Casas, who defended the native peoples of America, or Wilberforce against the slave trade.</p>`,
         [["MAT", 5, 44, 44], ["LUK", 9, 54, 55]]],
@@ -139,10 +129,6 @@ T.en.pages.questions = {
       ["hypocrites", "Why are so many believers hypocrites?", "Because believing doesn't make you perfect. Nobody hated hypocrisy more than Jesus.",
         `<p>His fiercest anger is aimed at very religious people who judge others and don't practise what they preach. If a contemptuous Christian put you off God, Jesus is rather on your side.</p><p>The Church is sometimes compared to a hospital: of course there are sick people in it. That only works if everyone knows they're one of them.</p>`,
         [["MAT", 23, 27, 28], ["MAT", 7, 3, 5]]],
-      ["violente", "Isn't the Bible violent?", "Yes, in places. It has massacres, slavery and laws that shock us.",
-        `<p>It tells the story of an ancient people, with the customs of its time, and doesn't hold everything up as an example. Some passages remain hard: God seems to order war. Christians disagree on how to read them.</p><p>Their rule is to read the rest in the light of Jesus, who refuses violence. "An eye for an eye" already limited revenge in its day. He goes further: love your enemy.</p>`,
-        [["MAT", 5, 38, 39], ["HOS", 6, 6, 6]]]]],
-    ["And me?", "The questions people type at night, alone.", [
       ["pardon", "I did something serious. Can God forgive me?", "Yes. Christians believe no wrong is too great.",
         `<p>Peter denied Jesus, Paul had innocent people jailed. They became the two pillars of the Church. Jesus promises paradise to the criminal crucified beside him.</p><p>Being forgiven doesn't erase the consequences. If you hurt someone, repair what you can. If it's a crime or someone is in danger, talk to an adult or a lawyer. And you'll need to forgive yourself too.</p>`,
         [["LUK", 23, 42, 43], ["1JN", 1, 9, 9]]],
@@ -160,25 +146,120 @@ T.en.pages.questions = {
         [["ROM", 8, 38, 39], ["PSA", 34, 18, 18]], ["988", "116123", "jeunes"]],
       ["religions", "What about other religions? Are only Christians saved?", "Churches don't all answer the same way.",
         `<p>For the Catholic Church, someone who doesn't know Jesus but seeks God and follows their conscience can be saved. Many evangelicals think you need to have believed in Jesus. Others leave the question to God.</p><p>All believe Jesus is the way. That doesn't stop you respecting a Muslim, Jewish or atheist friend, learning from them, and never forcing them.</p>`,
-        [["JHN", 14, 6, 6], ["ROM", 2, 14, 15], ["1PE", 3, 15, 15]]]]]]
+        [["JHN", 14, 6, 6], ["ROM", 2, 14, 15], ["1PE", 3, 15, 15]]]]
 };
 
 const Questions = {
   num: {
     3114: ["3114", "tel:3114", "Idées suicidaires et deuil, gratuit, jour et nuit"], 3018: ["3018", "tel:3018", "Harcèlement, en ligne ou à l'école"], 119: ["119", "tel:119", "Enfants et ados en danger, jour et nuit"],
+    3919: ["3919", "tel:3919", "Violences faites aux femmes, gratuit, jour et nuit"], ivg: ["0 800 08 11 11", "tel:0800081111", "Sexualités, contraception, IVG : anonyme et gratuit"],
     116006: ["116 006", "tel:116006", "France Victimes, gratuit, tous les jours"], 988: ["988", "tel:988", "US and Canada, call or text, day and night"], 116123: ["116 123", "tel:116123", "Samaritans, UK and Ireland, day and night"]
   },
+  // Une fenêtre par thème : couleur du verre et dessin
+  verre: {
+    mal: ['#a83240', 'M30 6 16 28h11l-5 18 20-25H31l6-15z'],
+    dieu: ['#c08a2a', 'M4 28q22-24 44 0-22 24-44 0zM26 21a7 7 0 1 0 .1 0zM26 4v6M10 8l3 6M42 8l-3 6'],
+    jesus: ['#2f63a8', 'M46 15Q24 48 5 26 24 4 46 37M15 24v1'],
+    bible: ['#2f7a55', 'M26 14Q16 7 5 10v30q11-3 21 4 10-7 21-4V10Q36 7 26 14zM26 14v30'],
+    science: ['#237c8c', 'M22 4h8M23 4v14L9 42q-2 5 4 5h26q6 0 4-5L29 18V4M15 34h22'],
+    eglise: ['#6d4aa0', 'M26 2v12M21 6h10M26 14 16 25v20h20V25zM16 30 6 35v10h10M36 30l10 5v10H36M22 45v-8q4-6 8 0v8'],
+    moi: ['#b0562a', 'M26 6a9 9 0 1 0 .1 0zM7 46q2-18 19-18t19 18'],
+    mort: ['#6f7896', 'M4 40h44M14 40a12 12 0 0 1 24 0M26 20V9M11 26l-7-7M41 26l7-7M18 46h16']
+  },
   html(t, lang, passage) {
-    const p = t.pages.questions, jeunes = lang === 'fr' ? ["0 800 235 236", "tel:0800235236", "Fil Santé Jeunes, 12 à 25 ans, de 9 h à 23 h"] : ["findahelpline.com", "https://findahelpline.com", "Free helplines, by country"];
+    const p = t.pages.questions, par = Object.fromEntries(p.liste.map(q => [q[0], q]));
+    const jeunes = lang === 'fr' ? ["0 800 235 236", "tel:0800235236", "Fil Santé Jeunes, 12 à 25 ans, de 9 h à 23 h"] : ["findahelpline.com", "https://findahelpline.com", "Free helplines, by country"];
     const num = n => { const [k, h, q] = n === 'jeunes' ? jeunes : this.num[n]; return `<li><a href="${h}"${h[0] === 'h' ? ' target="_blank" rel="noopener"' : ''}>${k}</a><span>${q}</span></li>`; };
-    return `<div class="livret foire">${p.groupes.map(([h, d, qs]) => `<section class="groupe"><div><h2>${h}</h2><p>${d}</p></div><div>${qs.map(([id, q, court, suite, refs, ns]) => `<details id="${id}"><summary>${q}</summary><div class="reponse"><p class="court">${court}</p>${suite}<p class="passages">${refs.map(r => passage(...r)).join('')}</p>${ns ? `<ul class="numeros">${ns.map(num).join('')}</ul>` : ''}</div></details>`).join('')}</div></section>`).join('')}</div>
+    const arc = 'M3 157V66C3 38 24 16 50 3c26 13 47 35 47 63v91z';
+    const vitre = ([k, nom]) => `<button type="button" data-theme="${k}" style="--v:${this.verre[k][0]}"><svg viewBox="0 0 100 160" preserveAspectRatio="none" aria-hidden="true"><path class="vit" d="${arc}"/><path class="plomb" d="M3 66h94M3 112h94M50 3v30M50 100v57M3 112l22 45M97 112l-22 45M3 66 50 33l47 33M50 33 22 24M50 33l28-9"/><ellipse class="plomb rond" cx="50" cy="74" rx="33" ry="40"/><path class="cadre" d="${arc}"/></svg><svg class="dessin" viewBox="0 0 52 52" aria-hidden="true"><path d="${this.verre[k][1]}"/></svg><span>${nom}</span></button>`;
+    const question = (id, i, ids) => {
+      const [, q, court, suite, refs, ns] = par[id], apres = ids[i + 1];
+      return `<details id="${id}"><summary><span class="q">${q}<small>${court}</small></span></summary><div class="reponse"><p class="court">${court}</p><div class="propos">${suite}</div>${ns ? `<ul class="numeros">${ns.map(num).join('')}</ul>` : ''}<h4>${p.lire}</h4><p class="passages">${refs.map(r => passage(...r)).join('')}</p>${apres ? `<a class="apres" href="#${apres}"><small>${p.suite}</small>${par[apres][1]}</a>` : ''}</div></details>`;
+    };
+    return `<div class="livret foire">
+<form class="cherche" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 1 0 .1 0zM16 16l5 5"/></svg><input type="search" autocomplete="off" placeholder="${p.chercher}" aria-label="${p.chercher}"><button type="reset" hidden>${p.effacer}</button></form>
+<div class="etats"><p>${p.depart}</p>${p.etats.map(([m]) => `<button type="button" aria-pressed="false">${m}</button>`).join('')}</div>
+<div class="vitraux">${p.themes.map(vitre).join('')}</div>
+<div class="bilan" aria-live="polite"><p></p><button class="btn" type="button" hidden><span class="couv">${p.rienBtn}</span></button></div>
+${p.themes.map(([k, , h, d, ids]) => `<section class="groupe" data-groupe="${k}" style="--v:${this.verre[k][0]}"><div><h2>${h}</h2><p>${d}</p></div><div>${ids.map(question).join('')}</div></section>`).join('')}</div>
 <aside class="conseils demande"><h2>${p.pose}</h2><p>${p.poseTxt}</p><p class="actions gauche"><button class="btn" type="button"><span class="couv">${p.poseBtn}</span></button></p></aside>`;
   },
-  go() {
-    const ouvrir = () => { const d = document.getElementById(location.hash.slice(1)); if (d?.tagName === 'DETAILS') { d.open = true; requestAnimationFrame(() => { window.defile?.resize(); window.defile ? window.defile.scrollTo(d, { offset: -140, immediate: true }) : d.scrollIntoView(); }); } };
+  go(t) {
+    const p = t.pages.questions, $ = s => document.querySelector('.foire ' + s), $$ = s => [...document.querySelectorAll('.foire ' + s)];
+    const form = $('.cherche'), champ = $('.cherche input'), efface = $('.cherche button'), bilan = $('.bilan p'), poser = $('.bilan button');
+    const groupes = $$('.groupe'), tous = $$('details'), themeDe = d => d.closest('.groupe').dataset.groupe;
+    const net = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+    const index = tous.map(d => { const m = ' ' + (p.mots[d.id] || ''), q = d.querySelector('.q'); return { d, titre: ' ' + net(q.firstChild.textContent + ' ' + q.lastChild.textContent + m), tout: ' ' + net(q.firstChild.textContent + ' ' + d.querySelector('.reponse').innerHTML.replace(/<a class="apres".*$/, '').replace(/<[^>]+>/g, ' ') + m) }; });
+    const vides = new Set('les des une est que qui pas pour dans sur avec pourquoi comment quoi dieu bible jesus the and why how does god what can are you for with'.split(' '));
+    let theme = p.themes[0][0];
+
+    const montrer = (garde, message = '') => {
+      tous.forEach(d => { d.hidden = !garde(d); if (d.hidden) d.open = false; });
+      groupes.forEach(g => { g.hidden = !g.querySelector('details:not([hidden])'); });
+      bilan.textContent = message; poser.hidden = message !== p.rien; bilan.parentNode.hidden = !message;
+      efface.hidden = !champ.value;
+      window.defile?.resize();
+    };
+    const allumer = (k, etat = -1) => {
+      $$('.vitraux button').forEach(b => b.setAttribute('aria-pressed', b.dataset.theme === k));
+      $$('.etats button').forEach((b, i) => b.setAttribute('aria-pressed', i === etat));
+    };
+    const voirTheme = () => { allumer(theme); montrer(d => themeDe(d) === theme); };
+    const ouvrirTheme = k => { theme = k; champ.value = ''; voirTheme(); };
+    const chercher = () => {
+      const v = net(champ.value), longs = v.split(' ').filter(m => m.length > 2), utiles = longs.filter(m => !vides.has(m));
+      if (!longs.length) return voirTheme();
+      const cle = (utiles.length ? utiles : longs).map(m => m.length > 3 ? m.replace(/[sx]$/, '') : m), a = (x, m) => x.includes(' ' + m);
+      let bons = index.filter(x => cle.every(m => a(x.titre, m)));
+      if (!bons.length) bons = index.filter(x => cle.every(m => a(x.tout, m)));
+      if (!bons.length) bons = index.filter(x => cle.some(m => m.length > 3 && a(x.titre, m)));
+      const ds = new Set(bons.map(x => x.d));
+      allumer(null); montrer(d => ds.has(d), ds.size ? p.trouve(ds.size) : p.rien);
+    };
+
+    champ.oninput = chercher;
+    form.onsubmit = e => { e.preventDefault(); champ.blur(); };
+    form.onreset = () => setTimeout(() => { ouvrirTheme(theme); champ.focus(); });
+    $$('.vitraux button').forEach(b => { b.onclick = () => ouvrirTheme(b.dataset.theme); });
+    $$('.etats button').forEach((b, i) => {
+      b.onclick = () => {
+        if (b.getAttribute('aria-pressed') === 'true') return ouvrirTheme(theme);
+        const ids = p.etats[i][1]; champ.value = '';
+        allumer(null, i); montrer(d => ids.includes(d.id), p.trouve(ids.length));
+      };
+    });
+
+    // Une seule réponse ouverte à la fois, et la question cliquée ne bouge pas à l'écran
+    tous.forEach(d => d.querySelector('summary').addEventListener('click', e => {
+      e.preventDefault();
+      const avant = d.getBoundingClientRect().top, oui = !d.open;
+      tous.forEach(x => { x.open = x === d && oui; });
+      window.defile?.resize();
+      const ecart = d.getBoundingClientRect().top - avant;
+      if (Math.abs(ecart) > 1) window.defile ? window.defile.scrollTo(scrollY + ecart, { immediate: true }) : scrollBy({ top: ecart, behavior: 'instant' });
+      history.replaceState(history.state, '', oui ? '#' + d.id : location.pathname + location.search);
+    }));
+    const ouvrir = () => {
+      const d = document.getElementById(location.hash.slice(1));
+      if (d?.tagName !== 'DETAILS') return;
+      if (d.hidden) ouvrirTheme(themeDe(d));
+      tous.forEach(x => { x.open = x === d; });
+      requestAnimationFrame(() => { window.defile?.resize(); window.defile ? window.defile.scrollTo(d, { immediate: true }) : d.scrollIntoView(); });
+    };
+    $$('.apres').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      history.replaceState(history.state, '', a.hash); ouvrir();
+      document.querySelector(a.hash + ' summary').focus({ preventScroll: true });
+    }));
     addEventListener('hashchange', ouvrir);
-    ouvrir();
-    document.querySelectorAll('.foire details').forEach(d => d.addEventListener('toggle', () => window.defile?.resize()));
-    document.querySelector('.demande .btn').onclick = () => document.querySelector('.bulle[aria-expanded=false]')?.click();
+    ouvrirTheme(theme); ouvrir();
+
+    const bulle = texte => {
+      document.querySelector('.bulle[aria-expanded=false]')?.click();
+      const c = document.querySelector('.chat textarea');
+      if (texte && c) { c.value = texte; c.dispatchEvent(new Event('input', { bubbles: true })); }
+    };
+    document.querySelector('.demande .btn').onclick = () => bulle();
+    poser.onclick = () => bulle(champ.value);
   }
 };

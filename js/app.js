@@ -84,7 +84,7 @@
   grandLivre(t);
   if (page === 'lire') Lecture.lire();
   if (page === 'prieres') Prieres.go();
-  if (page === 'questions') Questions.go();
+  if (page === 'questions') Questions.go(t);
   if (page === 'annee') Annee.go();
   if (page === 'marie') Chapelet.go(t, passage);
   const scene = document.querySelector('.nef');
