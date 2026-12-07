@@ -5,6 +5,7 @@ function grandLivre(t) {
   const doux = 'cubic-bezier(.22,1,.36,1)', page = 'cubic-bezier(.6,.02,.2,1)', racine = document.documentElement;
   const p = d => `<path pathLength="1" d="${d}"/>`, rond = (x, y, r) => `<circle pathLength="1" cx="${x}" cy="${y}" r="${r}"/>`;
   const STYLE = {
+    jesus: [p('M50 14V94') + p('M28 38H72') + ['M50 2V8', 'M24 12L29 18', 'M76 12L71 18', 'M10 38H18', 'M82 38H90', 'M24 64L29 58', 'M76 64L71 58'].map(p).join(''), () => ['0,1.4em']],
     bible: [p('M50 26C38 16 22 16 8 20V76C22 72 38 72 50 82C62 72 78 72 92 76V20C78 16 62 16 50 26V82') + ['M18 34Q30 32 41 38', 'M18 47Q30 45 41 51', 'M18 60Q30 58 41 64', 'M59 38Q70 32 82 34', 'M59 51Q70 45 82 47', 'M59 64Q70 58 82 60'].map(p).join(''), () => ['0,1.1em']],
     trinite: [rond(50, 35, 24) + rond(35, 61, 24) + rond(65, 61, 24), i => [['0,-2.5em', '-3em,1.4em', '3em,1.4em'][i % 3]]],
     eglises: [p('M50 4V24') + p('M42 12H58') + p('M50 24L30 46V92H70V46Z') + p('M30 62L10 72V92H30') + p('M70 62L90 72V92H70') + p('M42 92V76a8 8 0 0 1 16 0V92') + rond(50, 55, 7), i => [i % 2 ? '3em,0' : '-3em,0']],
@@ -12,6 +13,10 @@ function grandLivre(t) {
     'nouveau-testament': [p('M6 50C28 14 64 16 94 76') + p('M6 50C28 86 64 84 94 24') + rond(26, 46, 2.5), i => [`-1.6em,${(Math.sin(i * .9) * 1.6).toFixed(2)}em`]],
     plan: [p('M14 94C60 92 84 78 62 64S14 52 34 38S60 26 62 22') + p('M62 22V2L84 9L62 16') + rond(62, 64, 3) + rond(34, 38, 3), i => [i % 2 ? '1.6em,1.2em' : '-1.6em,1.2em']],
     prieres: [p('M50 6C64 22 66 32 58 40C54 44 46 44 42 40C34 32 42 20 50 6Z') + p('M50 34V50') + p('M36 50H64V92H36Z') + p('M24 92H76'), () => ['0,1.6em']],
+    questions: [p('M32 34C32 4 72 6 69 34C67 52 50 50 50 70') + rond(50, 86, 3.5), i => [i % 2 ? '0,1.6em' : '0,-1.6em']],
+    'premiers-pas': [p('M24 94V42a26 26 0 0 1 52 0V94Z') + p('M50 16V94') + p('M12 94H88') + rond(44, 60, 2) + rond(56, 60, 2), i => ['0,1.4em']],
+    annee: [rond(50, 50, 42) + rond(50, 50, 13) + Array.from({ length: 8 }, (_, i) => { const a = i * Math.PI / 4; return p(`M${(50 + 13 * Math.cos(a)).toFixed(1)} ${(50 + 13 * Math.sin(a)).toFixed(1)}L${(50 + 42 * Math.cos(a)).toFixed(1)} ${(50 + 42 * Math.sin(a)).toFixed(1)}`); }).join(''), i => [`${(Math.cos(i) * 2).toFixed(2)}em,${(Math.sin(i) * 2).toFixed(2)}em`]],
+    marie: [p('M50 90C22 66 8 48 18 32C28 18 44 24 50 38C56 24 72 18 82 32C92 48 78 66 50 90Z') + p('M50 38C42 26 46 16 50 6C54 16 58 26 50 38'), () => ['0,1.4em']],
     reperes: [p('M88 8C50 12 24 40 18 88C50 78 82 54 88 8Z') + p('M10 96C28 66 48 42 74 24'), i => [`${((i * 37) % 11 - 5) * .7}em,${((i * 53) % 9 - 4) * .7}em`, `${(i * 29) % 80 - 40}deg`]]
   };
   let pris = false, partir = null;

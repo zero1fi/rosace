@@ -16,7 +16,7 @@
 .barre nav{align-self:flex-end;flex:none;margin-inline:-1.3rem}
 .top ul{align-items:flex-end;gap:2px}
 .top li{--c:#5c1f24;--h:98px;position:relative;perspective:700px}
-.top li:nth-child(2){--h:90px}.top li:nth-child(3){--h:94px}.top li:nth-child(5){--h:99px}.top li:nth-child(6){--h:88px}
+.top li:nth-child(2){--h:90px}.top li:nth-child(3){--h:94px}.top li:nth-child(n+5):nth-child(-n+6){--h:99px}.top li:nth-child(8){--h:88px}
 .top li:hover,.top li:focus-within{z-index:3}
 .top li .volume{position:relative;display:block;padding:0;color:#fbe6ba!important;background:none!important;transform-style:preserve-3d;transition:translate .55s var(--souple)}
 .top li .volume::after{display:none}

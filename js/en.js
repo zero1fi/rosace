@@ -3,20 +3,21 @@ T.en = {
   nav: { bible: "The Bible", trinite: "The Trinity", eglises: "The Churches", "ancien-testament": "Old Testament", "nouveau-testament": "New Testament", reperes: "Glossary" },
   planCta: "Follow the reading plan",
   skip: "Skip to content", home: "Rosace, back to home", homeShort: "Home", menu: "Menu", menuLabel: "Main menu",
-  pagerLabel: "Keep going", prev: "Previous", next: "Next", step: "Chapter # of 5", annex: "Appendix", keep: "Worth remembering", open: "Open", painting: "Artwork by", hist: "What historians say",
-  foot: "A site for understanding Christianity, believer or not.", footLink: "Credits and sources",
+  pagerLabel: "Keep going", prev: "Previous", next: "Next", step: "Chapter # of 6", annex: "Appendix", keep: "Worth remembering", open: "Open", painting: "Artwork by", hist: "What historians say",
+  plus: "Going further", foot: "A site for understanding Christianity, believer or not.", footLink: "Credits and sources",
   pages: {
     index: {
       title: "Rosace, Christianity explained simply",
-      desc: "The Bible, the Trinity, the Churches and the story of both Testaments, in five short chapters for beginners.",
+      desc: "Jesus, the Bible, the Trinity, the Churches and the story of both Testaments, in six short chapters for beginners.",
       h1: "Christianity, explained from the start",
-      lead: "Five short chapters, in order, in everyday words. You don't need to know anything beforehand.",
-      cta: "Start with the Bible", cta2: "What is Christianity?", roseLabel: "Rose window, one petal per chapter",
+      lead: "Six short chapters, in order, in everyday words. You don't need to know anything beforehand.",
+      cta: "Start with Jesus", cta2: "What is Christianity?", roseLabel: "Rose window, one petal per chapter",
       themes: "Choose your book",
-      teasers: ["A whole library in a single book.", "One God, in three persons. With a diagram.", "Catholic, Orthodox, Protestant: who's who?", "From the creation of the world to the hope of a saviour.", "The life of Jesus and the first Christians."],
+      teasers: ["Who he is, what he says, and why the cross.", "A whole library in a single book.", "One God, in three persons. With a diagram.", "Catholic, Orthodox, Protestant: who's who?", "From the creation of the world to the hope of a saviour.", "The life of Jesus and the first Christians."],
+      themes2: "Living the faith", teasers2: ["War, cancer, hatred: where is God in all that?", "Walking into a church, asking for baptism.", "The feasts, and Lent step by step.", "With a rosary to pray bead by bead.", "What to read in the Bible, and in what order.", "Words for hard days."],
       vitrines: [
         ["What is Christianity?", "It is the religion of people who follow Jesus of Nazareth, a Jewish man who lived two thousand years ago in the Near East, between Galilee and Jerusalem."],
-        ["One God", "He made the world and loves every human being. For Christians, Jesus is his Son: he died on a cross and came back to life. That is the resurrection, celebrated at Easter."],
+        ["One God", "He made the world and loves every human being. For Christians, Jesus is his Son: he died on a cross and rose, alive for ever. That is the resurrection, celebrated at Easter."],
         ["Where the word comes from", "Jesus is also called Christ, from a Greek word for the one God has chosen. Hence \"Christian\"."],
         ["Two rules", "Love God, and love others as yourself. For Jesus, that says it all."],
         ["2.3 billion", "That is how many Christians there were in 2020, according to the Pew Research Center. Most gather on Sunday, in memory of the resurrection."],
@@ -130,12 +131,14 @@ T.en = {
 <div><dt>Ecumenism</dt><dd>Efforts to bring the Churches closer.</dd></div>
 <div><dt>Eucharist, Communion</dt><dd>Sharing bread and wine, in memory of Jesus' last meal.</dd></div>
 <div><dt>Gospel</dt><dd>"Good news". One of the four accounts of Jesus' life.</dd></div>
+<div><dt>Grace</dt><dd>God's love, given without having to be earned.</dd></div>
 <div><dt>Incarnation</dt><dd>The belief that the Son of God became a man, Jesus.</dd></div>
 <div><dt>Martyr</dt><dd>Someone killed for their faith.</dd></div>
 <div><dt>Parable</dt><dd>A short story Jesus told to make people think.</dd></div>
 <div><dt>Prophet</dt><dd>Someone who speaks on God's behalf.</dd></div>
-<div><dt>Resurrection</dt><dd>Jesus' return to life, celebrated at Easter.</dd></div>
+<div><dt>Resurrection</dt><dd>Jesus, who had died, entered a new life that never ends. Easter celebrates it.</dd></div>
 <div><dt>Sacrament</dt><dd>A religious act through which God works, according to the faith.</dd></div>
+<div><dt>Salvation</dt><dd>Being freed from evil and death, to live with God.</dd></div>
 <div><dt>Sin</dt><dd>Whatever damages the bond with God and with others.</dd></div></dl></section>
 <section class="sec" id="sources"><h2>Sources</h2><div><p>The stories follow the Bible. References are given at each step of the timelines, so you can check them in any edition.</p><p>The number of Christians comes from the Pew Research Center, for 2020. The history boxes sum up the most common views among scholars. On many points the debate goes on.</p></div></section>
 <section class="sec" id="credits"><h2>Credits</h2><div><p>The cathedral, diagrams and logo were drawn in code for this site.</p><p>The paintings are in the public domain. They are served by Wikimedia Commons: each link leads to the work's page, with its source and licence. Some dates are approximate.</p>[[credits]]<p>The Bible text is the <a href="https://ebible.org/eng-web/" target="_blank" rel="noopener">World English Bible</a>, in the public domain.</p><p>Fonts: EB Garamond (Georg Duffner, Octavio Pardo) and Hanken Grotesk (Alfredo Marco Pradil), under the SIL Open Font License, served by Google Fonts.</p></div></section>`
