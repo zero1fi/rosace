@@ -1,0 +1,10 @@
+{
+  "name": "rosace-chat",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "durable_objects": { "bindings": [{ "name": "COMPTEUR", "class_name": "Compteur" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Compteur"] }],
+  "ratelimits": [{ "name": "RYTHME", "namespace_id": "4173", "simple": { "limit": 6, "period": 60 } }]
+}

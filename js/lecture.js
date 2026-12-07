@@ -117,7 +117,17 @@ ${PLAN.map((partie, k) => `<section class="partie" style="--v:${partie.c}"><div 
       document.querySelector('.source').hidden = fin.hidden = false;
       window.defile?.resize();
       const ch = +q.get('ch'), vu = garde('pos.' + code);
-      if (ch > 1) requestAnimationFrame(() => va(ch, true));
+      const vs = /^(\d+)-(\d+)$/.exec(q.get('v') || ''), sec = vs && document.getElementById('ch' + ch)?.parentElement;
+      if (sec) {
+        // un verset demandé : on va dessus et on le surligne
+        const bs = [...sec.querySelectorAll('b')], apres1 = bs.find(b => +b.textContent > +vs[2]);
+        const r = new Range(), debut = +vs[1] === 1 ? sec.querySelector('.deb') : bs.find(b => +b.textContent >= +vs[1]);
+        if (debut) {
+          r.setStartBefore(debut); apres1 ? r.setEndBefore(apres1) : r.setEndAfter(sec.lastElementChild);
+          if (window.Highlight) CSS.highlights.set('verset', new Highlight(r));
+          requestAnimationFrame(() => { const y = debut.getBoundingClientRect().top + scrollY - innerHeight * .3; window.defile ? window.defile.scrollTo(y, { immediate: true }) : scrollTo(0, y); });
+        }
+      } else if (ch > 1) requestAnimationFrame(() => va(ch, true));
       else if (!l && vu > 1 && vu <= a) {
         const r = document.querySelector('.reprise');
         r.hidden = false;
