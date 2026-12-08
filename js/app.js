@@ -3,6 +3,9 @@
   const forced = new URLSearchParams(location.search).get('lang');
   const langs = navigator.languages || [navigator.language || ''];
   const lang = T[forced] ? forced : langs.some(l => l.toLowerCase().startsWith('fr')) ? 'fr' : 'en';
+  // l'accueil s'affiche sans « index.html » dans l'adresse
+  const accueil = './' + (T[forced] ? '?lang=' + forced : '');
+  if (location.pathname.endsWith('/index.html')) history.replaceState(history.state, '', location.pathname.slice(0, -10) + location.search + location.hash);
   const t = T[lang], page = document.body.dataset.page, p = t.pages[page];
 
   Lecture.prete(t, lang);
@@ -22,7 +25,7 @@
   const link = (id, name) => `<li style="--c:${TOUS.find(c => c.id === id)?.cuir || ({ plan: '#14474d', prieres: '#7a3a12', parvis: '#4c5a2a', compte: '#7d5a14' })[id] || '#4a3018'}"><a class="volume" href="${id}.html" ${livre(id, name)}${id === page ? ' aria-current="page"' : ''}><span class="v-dos"><span>${name}</span></span><span class="v-corps" aria-hidden="true"><span class="v-page"></span><span class="v-plat">${Schemas.logo()}</span></span></a></li>`;
   // des livres anonymes pour remplir les étagères
   const rang = (n, g) => { const al = () => (g = g * 16807 % 2147483647) / 2147483647, cu = ['#7a5a35', '#5c1f24', '#8a6236', '#3a2415', '#22345f', '#6b4a22', '#1d4a3a', '#9a7444', '#432a5e']; return `<div class="rang" aria-hidden="true">${Array.from({ length: n }, () => `<i class="${['', 'f2', 'f3'][Math.floor(al() * 3)]}" style="--c:${cu[Math.floor(al() * cu.length)]};width:${12 + Math.floor(al() * 15)}px;height:${Math.floor(66 + al() * 34)}%"></i>`).join('')}</div>`; };
-  const logo = `<a class="logo" href="index.html" aria-label="${t.home}">${Schemas.logo()}<span>Rosace</span></a>`;
+  const logo = `<a class="logo" href="${accueil}" aria-label="${t.home}">${Schemas.logo()}<span>Rosace</span></a>`;
   const header = `<a class="skip" href="#contenu">${t.skip}</a><header class="top"><div class="barre">${logo}${rang(26, 11)}<button class="burger" aria-expanded="false" aria-controls="menu">${t.menu}</button><nav id="menu" aria-label="${t.menuLabel}"><ul>${TOUS.map(c => link(c.id, c.name)).join('')}${link('plan', t.nav.plan)}${link('prieres', t.nav.prieres)}${link('reperes', t.nav.reperes)}${link('parvis', t.nav.parvis)}${link('compte', t.nav.compte)}</ul></nav>${rang(4, 77)}</div></header>`;
   const footer = `<footer>${rang(130, 5)}<div class="socle"><div class="wrap"><div class="plaque">${logo}</div><p>${t.foot}</p><a class="etiquette" href="reperes.html#credits">${t.footLink}</a></div></div></footer>`;
 
@@ -61,7 +64,7 @@
   else {
     const rang = chap ? (idx < 0 ? PLUS : CHAPS) : [], r = rang.indexOf(chap), pv = rang[r - 1] || (idx < 0 && CHAPS.at(-1)), nx = rang[r + 1] || (idx < 0 ? { href: 'prieres.html', name: t.nav.prieres, img: 'bougie' } : PLUS[0]);
     const a = (c, w, k) => `<a class="${k}" href="${c.href}">${c.img ? img(c.img, '') : ''}<small>${w}</small><b>${c.name}</b></a>`;
-    const pager = !chap ? '' : `<nav class="pager wrap" aria-label="${t.pagerLabel}">${a(pv || { href: 'index.html', name: t.homeShort }, t.prev, 'prev')}${a(nx || { href: 'reperes.html', name: t.nav.reperes }, t.next, 'next')}</nav>`;
+    const pager = !chap ? '' : `<nav class="pager wrap" aria-label="${t.pagerLabel}">${a(pv || { href: accueil, name: t.homeShort }, t.prev, 'prev')}${a(nx || { href: 'reperes.html', name: t.nav.reperes }, t.next, 'next')}</nav>`;
     main = `<div class="entete">${chap ? `<div class="fresque">${img(chap.img, paint(chap.img, p.h1), 1280, false)}</div>` : ''}<div class="wrap"><p class="etape">${idx >= 0 ? t.step.replace('#', idx + 1) : chap ? t.plus : t.annex}</p><h1>${p.h1}</h1><p class="lead">${p.lead}</p></div></div>
 <div class="wrap corps">${fill(p.body)}${p.keep ? `<aside class="retenir rv"><h2>${t.keep}</h2><ul>${p.keep.map(k => `<li>${k}</li>`).join('')}</ul></aside>` : ''}</div>${pager}`;
   }
