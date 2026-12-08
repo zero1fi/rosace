@@ -58,7 +58,7 @@ const Parvis = {
       const etat = !Compte.connecte() || Compte.session().fini ? 'porte' : moi?.ban ? 'banni' + moi.ban : 'champ';
       if (etat === etatPied) return;
       etatPied = etat;
-      if (etat === 'porte') { pied.innerHTML = `<p>${p.lire}</p><a class="plein" href="${Compte.lien('compte.html?retour=parvis')}">${p.entrer}</a>`; return; }
+      if (etat === 'porte') { pied.innerHTML = `<p>${p.lire}</p><a class="plein" href="${Compte.lien('compte?retour=parvis')}">${p.entrer}</a>`; return; }
       if (moi?.ban) { pied.innerHTML = `<div class="exclu" role="alert"><b>${p.banni}${moi.ban < 7e15 ? ` ${p.jusqua} ${new Date(moi.ban).toLocaleString(lang, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' })}` : ''}.</b><p>${p.raison[moi.motif] || ''} ${moi.ban > 7e15 ? p.toujours : ''}</p></div>`; return; }
       pied.innerHTML = `<form><textarea rows="1" maxlength="500" placeholder="${p.champ}" aria-label="${p.champ}"></textarea><button type="submit" class="plein">${p.envoyer}</button></form><p class="refus" role="alert"></p>`;
       const f = pied.querySelector('form'), a = f.querySelector('textarea');

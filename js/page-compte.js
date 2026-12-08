@@ -73,13 +73,13 @@ const PageCompte = {
     }
     const fichier = (nom, texte) => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texte], { type: 'text/plain;charset=utf-8' })); a.download = nom; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
     // d'où l'on venait (page de lecture, parvis)
-    function suite() { const r = new URLSearchParams(location.search).get('retour'); if (r === 'parvis') location.href = Compte.lien('parvis.html'); else { carnet(); haut(); } }
+    function suite() { const r = new URLSearchParams(location.search).get('retour'); if (r === 'parvis') location.href = Compte.lien('parvis'); else { carnet(); haut(); } }
 
     // ---------- Le carnet ----------
     const jour = d => new Date(d).toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
     const nom = (c, l = lang) => c === 'PSA' ? T[l].pages.lire.psaume : LIVRES[c]?.[l][0] || c;
     const ref = (c, ch, v, l) => `${nom(c, l)} ${ch}${v ? (l === 'fr' ? ', ' : ':') + v : ''}`;
-    const vers = (c, ch, v, l) => Compte.lien(`lire.html?livre=${c}&ch=${ch}${v ? `&v=${v}-${v}` : ''}${l !== lang ? '&lang=' + l : ''}`);
+    const vers = (c, ch, v, l) => Compte.lien(`lire?livre=${c}&ch=${ch}${v ? `&v=${v}-${v}` : ''}${l !== lang ? '&lang=' + l : ''}`);
     let rayon = 'signets', cherche = '';
     const R = ['signets', 'surlignes', 'notes', 'postits', 'dessins', 'coeurs', 'favoris'];
 
@@ -120,7 +120,7 @@ const PageCompte = {
       const js = Object.keys(Compte.doc('jours') || {}).sort(), set = new Set(js), cle = d => new Date(d - new Date(d).getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
       let serie = 0; for (let d = Date.now() - (set.has(cle(Date.now())) ? 0 : 864e5); set.has(cle(d)); d -= 864e5) serie++;
       const dernier = (Compte.doc('signets') || []).toSorted((a, b) => b.d - a.d)[0];
-      zone.innerHTML = `<div class="accueil-compte"><div class="reprise-compte">${dernier ? `<a class="btn" href="${vers(dernier.c, dernier.ch, dernier.v, dernier.l)}"><span class="couv">${x.reprendre}</span></a><p>${h(ref(dernier.c, dernier.ch, dernier.v, dernier.l))}</p>` : `<a class="btn" href="${Compte.lien('bible.html')}#rayons"><span class="couv">${x.ouvrirBible}</span></a>`}${s.ban ? `<p class="alerte">${x.banni}</p>` : ''}</div><div class="jours"><p><b>${js.length ? x.jours(js.length) : ''}</b>${x.suite(serie) ? `<br>${x.suite(serie)}` : ''}</p><div aria-hidden="true">${Array.from({ length: 70 }, (_, i) => { const k = cle(Date.now() - (69 - i) * 864e5); return `<i${set.has(k) ? ' class="oui"' : ''}></i>`; }).join('')}</div></div></div>
+      zone.innerHTML = `<div class="accueil-compte"><div class="reprise-compte">${dernier ? `<a class="btn" href="${vers(dernier.c, dernier.ch, dernier.v, dernier.l)}"><span class="couv">${x.reprendre}</span></a><p>${h(ref(dernier.c, dernier.ch, dernier.v, dernier.l))}</p>` : `<a class="btn" href="${Compte.lien('bible')}#rayons"><span class="couv">${x.ouvrirBible}</span></a>`}${s.ban ? `<p class="alerte">${x.banni}</p>` : ''}</div><div class="jours"><p><b>${js.length ? x.jours(js.length) : ''}</b>${x.suite(serie) ? `<br>${x.suite(serie)}` : ''}</p><div aria-hidden="true">${Array.from({ length: 70 }, (_, i) => { const k = cle(Date.now() - (69 - i) * 864e5); return `<i${set.has(k) ? ' class="oui"' : ''}></i>`; }).join('')}</div></div></div>
 <div class="carnet"><nav class="onglets" aria-label="${x.h1}">${[...R, 'reglages'].map(k => `<button type="button" data-r="${k}"><span>${x.rayons[k]}</span><b></b></button>`).join('')}</nav><section class="page-carnet"><input type="search" class="cherche-carnet" placeholder="${x.chercher}" aria-label="${x.chercher}"><div class="contenu"></div><p class="etat-sync" role="status"></p></section></div>${secret()}`;
       zone.querySelectorAll('[data-r]').forEach(b => { b.onclick = () => { rayon = b.dataset.r; history.replaceState(history.state, '', '#' + rayon); liste(); }; });
       const c = $('.cherche-carnet'); c.value = cherche; c.oninput = () => { cherche = c.value; liste(); };
@@ -133,7 +133,7 @@ const PageCompte = {
       $('.cherche-carnet').hidden = rayon === 'reglages';
       if (rayon === 'reglages') { reglages(zoneL); return taille(); }
       const q = Compte.nette(cherche), l = o[rayon].filter(i => !q || Compte.nette(`${i.t} ${i.m || ''} ${i.n || ''}`).includes(q));
-      zoneL.innerHTML = `<h2>${x.rayons[rayon]}</h2>` + (l.length ? `<ul class="fiches r-${rayon}">${l.map((i, n) => `<li${i.p ? ` class="p${i.p}"` : ''}${i.c ? ` style="--h:${COUL[i.c]}"` : ''}>${i.s ? vignette(i.s) : ''}<a href="${h(i.h)}">${h(i.t)}</a>${i.m ? `<p class="passage${i.c ? ' teinte' : ''}"><span>${h(coupe(i.m))}</span></p>` : ''}${i.fav ? `<textarea rows="1" maxlength="2000" placeholder="${x.maNote}" aria-label="${x.maNote}">${h(i.n || '')}</textarea>` : i.n ? `<p class="mienne">${h(i.n)}</p>` : ''}<p class="pied"><span>${i.s ? x.traits(i.s.length) : i.d ? jour(i.d) : ''}</span><button type="button" data-oter="${n}">${x.oter}</button></p></li>`).join('')}</ul>` : `<p class="vide">${q ? x.rien : x.vide[rayon]}</p>${q ? '' : `<a class="plein" href="${Compte.lien(rayon === 'favoris' ? 'questions.html' : 'bible.html')}${rayon === 'favoris' ? '' : '#rayons'}">${rayon === 'favoris' ? x.ouvrirQ : x.ouvrirBible}</a>`}`);
+      zoneL.innerHTML = `<h2>${x.rayons[rayon]}</h2>` + (l.length ? `<ul class="fiches r-${rayon}">${l.map((i, n) => `<li${i.p ? ` class="p${i.p}"` : ''}${i.c ? ` style="--h:${COUL[i.c]}"` : ''}>${i.s ? vignette(i.s) : ''}<a href="${h(i.h)}">${h(i.t)}</a>${i.m ? `<p class="passage${i.c ? ' teinte' : ''}"><span>${h(coupe(i.m))}</span></p>` : ''}${i.fav ? `<textarea rows="1" maxlength="2000" placeholder="${x.maNote}" aria-label="${x.maNote}">${h(i.n || '')}</textarea>` : i.n ? `<p class="mienne">${h(i.n)}</p>` : ''}<p class="pied"><span>${i.s ? x.traits(i.s.length) : i.d ? jour(i.d) : ''}</span><button type="button" data-oter="${n}">${x.oter}</button></p></li>`).join('')}</ul>` : `<p class="vide">${q ? x.rien : x.vide[rayon]}</p>${q ? '' : `<a class="plein" href="${Compte.lien(rayon === 'favoris' ? 'questions' : 'bible')}${rayon === 'favoris' ? '' : '#rayons'}">${rayon === 'favoris' ? x.ouvrirQ : x.ouvrirBible}</a>`}`);
       zoneL.querySelectorAll('[data-oter]').forEach(b => { b.onclick = () => { l[b.dataset.oter].oter(); liste(); etat(); }; });
       zoneL.querySelectorAll('textarea').forEach((a, n) => { const grand = () => { a.style.height = 'auto'; a.style.height = a.scrollHeight + 2 + 'px'; }; grand(); a.oninput = () => { grand(); const f = { ...Compte.doc('favoris') }; if (f[l[n].fav]) { f[l[n].fav] = { ...f[l[n].fav], note: a.value }; Compte.poser('favoris', f); etat(); } taille(); }; });
       taille();

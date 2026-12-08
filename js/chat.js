@@ -11,7 +11,7 @@
     grave: "Ce que tu vis a l'air très dur, et tu as bien fait de l'écrire.\n\nJe suis une IA, et là il te faut une vraie personne. Appelle maintenant, ou va près de quelqu'un en qui tu as confiance et dis-lui ces mêmes mots. Si tu as de quoi te faire du mal à côté de toi, éloigne-toi.",
     erreurs: { vite: 'Attends une minute avant ta prochaine question.', assez: "Tu as posé toutes tes questions pour aujourd'hui. Reviens demain.", plein: "L'IA a atteint sa limite du jour. Elle revient demain.", autre: 'Pas de réponse. Vérifie ta connexion et réessaie.' },
     reviens: 'De retour à ', limite: { plein: "L'IA a répondu à toutes les questions possibles aujourd'hui.", assez: "Tu as posé toutes tes questions pour aujourd'hui." },
-    secours: 'En attendant, la page <a href="prieres.html">Prières</a> a des versets et des numéros d’aide.'
+    secours: 'En attendant, la page <a href="prieres">Prières</a> a des versets et des numéros d’aide.'
   } : {
     ouvrir: 'Ask a question', titre: 'Ask your question', sous: 'An AI answers with the Bible', fermer: 'Close', effacer: 'Clear',
     salut: "What's on your mind?\nYou can ask about the Bible, about faith, or about something you're going through.",
@@ -21,7 +21,7 @@
     grave: "What you're going through sounds really hard, and I'm glad you wrote it.\n\nI'm an AI, and right now you need a real person. Call now, or go to someone you trust and tell them these same words. If there's something near you that you could hurt yourself with, move away from it.",
     erreurs: { vite: 'Wait a minute before your next question.', assez: "You've asked all your questions for today. Come back tomorrow.", plein: 'The AI has reached its limit for today. It will be back tomorrow.', autre: 'No answer. Check your connection and try again.' },
     reviens: 'Back at ', limite: { plein: 'The AI has answered all the questions it can today.', assez: "You've asked all your questions for today." },
-    secours: 'In the meantime, the <a href="prieres.html">Prayers</a> page has verses and helplines.'
+    secours: 'In the meantime, the <a href="prieres">Prayers</a> page has verses and helplines.'
   };
 
   // Les numéros sont écrits ici, jamais par l'IA.
@@ -82,7 +82,7 @@
   async function verset([c, ch, a, b]) {
     if (!Object.hasOwn(LIVRES, c)) return null;
     try {
-      livres[c] ||= fetch(`bible/${lang}/${c}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
+      livres[c] ||= fetch(`textes/${lang}/${c}.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
       const h = (await livres[c])[ch - 1].replace(/<p class=(sp|d)>.*?<\/p>/g, '').replace(/<\/p>|<hr>/g, ' ').replace(/<p[^>]*>/g, '');
       const vs = Object.fromEntries([...h.matchAll(/<b>(\d+)<\/b>([\s\S]*?)(?=<b>|$)/g)].map(m => [m[1], m[2].trim()]));
       const ok = []; for (let i = a; i <= b && vs[i]; i++) ok.push(vs[i]);
@@ -90,14 +90,14 @@
     } catch { delete livres[c]; return null; }
   }
   const nomRef = v => `${v.c === 'PSA' ? t.pages.lire.psaume : LIVRES[v.c][lang][0]} ${v.ch}${fr ? ', ' : ':'}${v.a}${v.b > v.a ? '-' + v.b : ''}`;
-  const carte = v => `<a class="c-verset" href="lire.html?livre=${v.c}&ch=${v.ch}&v=${v.a}-${v.b}${suffixe}"><q>${sur(v.x.replace(/<[^>]+>/g, ''))}</q><b>${nomRef(v)}</b><small>${X.lire}</small></a>`;
+  const carte = v => `<a class="c-verset" href="lire?livre=${v.c}&ch=${v.ch}&v=${v.a}-${v.b}${suffixe}"><q>${sur(v.x.replace(/<[^>]+>/g, ''))}</q><b>${nomRef(v)}</b><small>${X.lire}</small></a>`;
   function aides(ids) {
     const vus = new Set(), l = ids.map(i => Object.hasOwn(AIDES, i) ? AIDES[i] : AIDES.ecoute);
     const n = l.flatMap(a => a.n).filter(x => !vus.has(x[0]) && vus.add(x[0]));
     return `<div class="c-aide"><h3>${X.aide}</h3>${l.map(a => a.q ? `<p>${typo(a.q)}</p>` : '').join('')}<ul>${n.map(([k, h, q]) => `<li><a href="${h}"${h[0] === 'h' ? ' target="_blank" rel="noopener"' : ''}>${k}</a><span>${typo(q)}</span></li>`).join('')}</ul></div>`;
   }
   const html = m => m.r === 'moi' ? `<div class="c-moi">${paras(m.t)}</div>`
-    : `<div class="c-ia">${m.tot ? aides(m.aide) : ''}${m.t ? paras(m.t) : ''}${(m.vs || []).map(carte).join('')}${!m.tot && m.aide?.length ? aides(m.aide) : ''}${m.erreur ? `<p>${X.secours.replace('.html', '.html' + suffixe.replace('&', '?'))}</p>` : ''}</div>`;
+    : `<div class="c-ia">${m.tot ? aides(m.aide) : ''}${m.t ? paras(m.t) : ''}${(m.vs || []).map(carte).join('')}${!m.tot && m.aide?.length ? aides(m.aide) : ''}${m.erreur ? `<p>${X.secours.replace('"prieres"', '"prieres' + suffixe.replace('&', '?') + '"')}</p>` : ''}</div>`;
   function montrer(m) {
     zone.querySelector('.c-idees')?.remove();
     zone.insertAdjacentHTML('beforeend', html(m));
@@ -150,7 +150,7 @@
     champ.disabled = form.querySelector('button').disabled = form.hidden = !!ferme;
     const l = $('.c-limite'); l.hidden = !ferme;
     zone.classList.toggle('ferme', !!ferme);
-    if (ferme) l.innerHTML = `<p><b>${typo(X.limite[ferme])} ${X.reviens}${heure}.</b></p><p>${X.secours.replace('.html', '.html' + suffixe.replace('&', '?'))}</p><p>${AIDES.suicide.n.slice(0, fr ? 1 : 2).map(([k, h, q]) => `<a href="${h}">${k}</a> ${q}`).join('<br>')}</p>`;
+    if (ferme) l.innerHTML = `<p><b>${typo(X.limite[ferme])} ${X.reviens}${heure}.</b></p><p>${X.secours.replace('"prieres"', '"prieres' + suffixe.replace('&', '?') + '"')}</p><p>${AIDES.suicide.n.slice(0, fr ? 1 : 2).map(([k, h, q]) => `<a href="${h}">${k}</a> ${q}`).join('<br>')}</p>`;
     clearTimeout(reveil);
     if (ferme) reveil = setTimeout(etat, Math.max(5000, retour - Date.now() + 3000));
   }

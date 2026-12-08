@@ -211,7 +211,7 @@ const Compte = (() => {
   function invite() {
     const x = X(), d = document.createElement('dialog');
     d.className = 'billet';
-    d.innerHTML = `<h2>${x.invite}</h2><p>${x.inviteTxt}</p><p class="billet-pied"><a class="plein" href="${lien('compte.html')}">${x.inviteBtn}</a><button type="button">${x.plusTard}</button></p>`;
+    d.innerHTML = `<h2>${x.invite}</h2><p>${x.inviteTxt}</p><p class="billet-pied"><a class="plein" href="${lien('compte')}">${x.inviteBtn}</a><button type="button">${x.plusTard}</button></p>`;
     d.querySelector('button').onclick = () => d.close();
     d.onclick = e => { if (e.target === d) d.close(); };
     d.onclose = () => d.remove();

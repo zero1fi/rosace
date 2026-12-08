@@ -1,4 +1,4 @@
-// Versets du jour, tirés du dossier bible/.
+// Versets du jour, tirés du dossier textes/.
 const VERSETS = {
  "jours": [
   {

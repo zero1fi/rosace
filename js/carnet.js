@@ -300,7 +300,7 @@ const Carnet = (() => {
     rail.onclick = e => {
       const a = e.target.closest('button')?.dataset.a;
       if (a === 'ruban') marquer(); if (a === 'postit') coller(); if (a === 'dessin') modeDessin(true);
-      if (a === 'carnet') location.href = Compte.lien('compte.html');
+      if (a === 'carnet') location.href = Compte.lien('compte');
     };
     palette = document.createElement('div'); palette.className = 'palette'; palette.hidden = true; palette.setAttribute('role', 'toolbar');
     palette.innerHTML = ['stylo', 'feutre', 'gomme', 'main'].map(k => `<button type="button" data-outil="${k}" aria-label="${x[k]}" title="${x[k]}">${ic(I[k])}</button>`).join('') + '<span></span>' + ENCRES.map((c, i) => `<button type="button" class="encre" data-encre="${c}" style="--e:${c}" aria-label="${x.encres[i]}" title="${x.encres[i]}"></button>`).join('') + `<span></span><button type="button" data-a="gros" aria-label="${x.gros}" title="${x.gros}"></button><button type="button" data-a="retour" aria-label="${x.retour}" title="${x.retour}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6L4 11l5 5M4 11h10a5 5 0 0 1 0 10h-3"/></svg></button><button type="button" class="fini" data-a="fini">${x.fini}</button>`;

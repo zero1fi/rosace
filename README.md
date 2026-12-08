@@ -7,7 +7,7 @@
 [![Langues](https://img.shields.io/badge/langues-FR_%2F_EN-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](https://zero1fi.github.io/rosace/)
 [![Gratuit](https://img.shields.io/badge/prix-gratuit-ebe5d8?style=for-the-badge&labelColor=0d0b0c)](https://zero1fi.github.io/rosace/)
 
-**[▶ Commencer par Jésus](https://zero1fi.github.io/rosace/jesus.html)** &nbsp;&nbsp;┃&nbsp;&nbsp; [Lire la Bible](https://zero1fi.github.io/rosace/lire.html) &nbsp;&nbsp;┃&nbsp;&nbsp; [Les questions](https://zero1fi.github.io/rosace/questions.html) &nbsp;&nbsp;┃&nbsp;&nbsp; [Les prières](https://zero1fi.github.io/rosace/prieres.html)
+**[▶ Commencer par Jésus](https://zero1fi.github.io/rosace/jesus)** &nbsp;&nbsp;┃&nbsp;&nbsp; [Lire la Bible](https://zero1fi.github.io/rosace/lire) &nbsp;&nbsp;┃&nbsp;&nbsp; [Les questions](https://zero1fi.github.io/rosace/questions) &nbsp;&nbsp;┃&nbsp;&nbsp; [Les prières](https://zero1fi.github.io/rosace/prieres)
 
 <br />
 
@@ -37,12 +37,12 @@ La foi et l'histoire sont toujours séparées : ce que les historiens disent est
 
 | | Chapitre | Ce qu'on y trouve |
 |:-:|---|---|
-| **01** | [**Jésus**](https://zero1fi.github.io/rosace/jesus.html) | Qui il est, ce qu'il dit, et pourquoi la croix. |
-| **02** | [**La Bible**](https://zero1fi.github.io/rosace/bible.html) | Une bibliothèque entière dans un seul livre. |
-| **03** | [**La Trinité**](https://zero1fi.github.io/rosace/trinite.html) | Un seul Dieu en trois personnes, avec un schéma. |
-| **04** | [**Les Églises**](https://zero1fi.github.io/rosace/eglises.html) | Catholiques, orthodoxes, protestants : qui est qui. |
-| **05** | [**Ancien Testament**](https://zero1fi.github.io/rosace/ancien-testament.html) | De la création du monde à l'attente d'un sauveur. |
-| **06** | [**Nouveau Testament**](https://zero1fi.github.io/rosace/nouveau-testament.html) | La vie de Jésus et les premiers chrétiens. |
+| **01** | [**Jésus**](https://zero1fi.github.io/rosace/jesus) | Qui il est, ce qu'il dit, et pourquoi la croix. |
+| **02** | [**La Bible**](https://zero1fi.github.io/rosace/bible) | Une bibliothèque entière dans un seul livre. |
+| **03** | [**La Trinité**](https://zero1fi.github.io/rosace/trinite) | Un seul Dieu en trois personnes, avec un schéma. |
+| **04** | [**Les Églises**](https://zero1fi.github.io/rosace/eglises) | Catholiques, orthodoxes, protestants : qui est qui. |
+| **05** | [**Ancien Testament**](https://zero1fi.github.io/rosace/ancien-testament) | De la création du monde à l'attente d'un sauveur. |
+| **06** | [**Nouveau Testament**](https://zero1fi.github.io/rosace/nouveau-testament) | La vie de Jésus et les premiers chrétiens. |
 
 <table>
   <tr>
@@ -61,13 +61,13 @@ La foi et l'histoire sont toujours séparées : ce que les historiens disent est
 
 | | |
 |---|---|
-| ❓ [**Les questions qui fâchent**](https://zero1fi.github.io/rosace/questions.html) | La guerre, le cancer, l'enfer, le doute. Des réponses franches, et on le dit quand personne ne sait. |
-| ⛪ [**Premiers pas**](https://zero1fi.github.io/rosace/premiers-pas.html) | Entrer dans une église, demander le baptême. |
-| 🗓️ [**Fêtes et Carême**](https://zero1fi.github.io/rosace/annee.html) | L'année chrétienne, et le Carême pas à pas. |
-| 📿 [**Marie et les saints**](https://zero1fi.github.io/rosace/marie.html) | Avec un chapelet à prier grain par grain. |
-| 📖 [**Plan de lecture**](https://zero1fi.github.io/rosace/plan.html) | Quoi lire dans la Bible, et dans quel ordre. |
-| 🕯️ [**Prières**](https://zero1fi.github.io/rosace/prieres.html) | Allume une bougie pour ce qui te pèse. |
-| 🔤 [**Lexique**](https://zero1fi.github.io/rosace/reperes.html) | Les mots à connaître, en une phrase chacun. |
+| ❓ [**Les questions qui fâchent**](https://zero1fi.github.io/rosace/questions) | La guerre, le cancer, l'enfer, le doute. Des réponses franches, et on le dit quand personne ne sait. |
+| ⛪ [**Premiers pas**](https://zero1fi.github.io/rosace/premiers-pas) | Entrer dans une église, demander le baptême. |
+| 🗓️ [**Fêtes et Carême**](https://zero1fi.github.io/rosace/annee) | L'année chrétienne, et le Carême pas à pas. |
+| 📿 [**Marie et les saints**](https://zero1fi.github.io/rosace/marie) | Avec un chapelet à prier grain par grain. |
+| 📖 [**Plan de lecture**](https://zero1fi.github.io/rosace/plan) | Quoi lire dans la Bible, et dans quel ordre. |
+| 🕯️ [**Prières**](https://zero1fi.github.io/rosace/prieres) | Allume une bougie pour ce qui te pèse. |
+| 🔤 [**Lexique**](https://zero1fi.github.io/rosace/reperes) | Les mots à connaître, en une phrase chacun. |
 
 <table>
   <tr>
@@ -103,13 +103,13 @@ HTML, CSS et JavaScript, sans framework ni étape de build. Le serveur de la bul
 |---|---|
 | `js/` | Les textes en français et en anglais, les pages et les animations |
 | `css/` | La direction artistique |
-| `bible/` | Le texte de la Bible, un fichier par livre |
+| `textes/` | Le texte de la Bible, un fichier par livre |
 | `serveur/` | La bulle de questions |
 
 Pour le lancer chez toi :
 
 ```powershell
-python -m http.server 4173
+python local.py
 ```
 
 Puis ouvre http://localhost:4173
@@ -121,7 +121,7 @@ Puis ouvre http://localhost:4173
 - **Bible :** les textes utilisés sont dans le domaine public.
 - **Tableaux :** domaine public, servis par Wikimedia Commons.
 - **Polices :** EB Garamond et Hanken Grotesk (SIL OFL), servies par Google Fonts.
-- Le détail est donné sur la page [Lexique, sources et crédits](https://zero1fi.github.io/rosace/reperes.html#sources).
+- Le détail est donné sur la page [Lexique, sources et crédits](https://zero1fi.github.io/rosace/reperes#sources).
 - **Code, textes originaux et dessins du site :** pas de licence de réutilisation, tous droits réservés.
 
 <p align="center"><a href="https://zero1fi.github.io/rosace/"><img src=".github/assets/end.svg" width="100%" alt="To be continued" /></a></p>

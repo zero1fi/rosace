@@ -1,5 +1,5 @@
-// Lire la Bible (lire.html) et suivre le plan de lecture (plan.html).
-// Adresses : lire.html?livre=MRK   lire.html?livre=MRK&ch=4   lire.html?plan=MRK1
+// Lire la Bible (lire) et suivre le plan de lecture (plan).
+// Adresses : lire?livre=MRK   lire?livre=MRK&ch=4   lire?plan=MRK1
 const Lecture = (() => {
   const garde = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('rosace.' + k)); localStorage.setItem('rosace.' + k, JSON.stringify(v)); } catch {} return null; };
   const LUES = PLAN.flatMap((partie, k) => partie.l.map(([code, de, a, ess, fr, en]) => ({ id: code + de, code, de, a, ess, fr, en, partie: k })));
@@ -21,9 +21,9 @@ const Lecture = (() => {
   const infos = (code, titre, lead, note) => { const g = genre(code); return { livre: nom(code), id: 'lire', style: g[1], cuir: g[0], titre, lead, lettre: nom(code)[0], note }; };
   const attrs = o => Object.entries(o).map(([k, v]) => `data-${k}="${String(v).replace(/"/g, '&quot;')}"`).join(' ');
   const nbCh = code => { const n = LIVRES[code].mots.length; return n > 1 ? `${n} ${x.chapitres}` : x.un; };
-  const versLivre = code => `href="lire.html?livre=${code}" ${attrs(infos(code, nom(code), LIVRES[code][lang][1], nbCh(code)))}`;
+  const versLivre = code => `href="lire?livre=${code}" ${attrs(infos(code, nom(code), LIVRES[code][lang][1], nbCh(code)))}`;
   const infosPlan = l => infos(l.code, l[lang][0], l[lang][1], etendue(l.code, l.de, l.a));
-  const versPlan = l => `href="lire.html?plan=${l.id}" ${attrs(infosPlan(l))}`;
+  const versPlan = l => `href="lire?plan=${l.id}" ${attrs(infosPlan(l))}`;
   const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   // --- La rosace de progression : un vitrail par lecture ---
@@ -66,7 +66,7 @@ ${PLAN.map((partie, k) => `<section class="partie" style="--v:${partie.c}"><div 
       btn.querySelector('.couv span').textContent = l ? (premier ? p.commencer : p.continuer) : p.biblio;
       for (const k of Object.keys(btn.dataset)) delete btn.dataset[k];
       const force = new URLSearchParams(location.search).get('lang');
-      btn.href = (l ? `lire.html?plan=${l.id}` : 'bible.html?') + (T[force] ? '&lang=' + force : '') + (l ? '' : '#rayons');
+      btn.href = (l ? `lire?plan=${l.id}` : 'bible?') + (T[force] ? '&lang=' + force : '') + (l ? '' : '#rayons');
       if (l) Object.assign(btn.dataset, infosPlan(l));
     }
     maj();
@@ -91,9 +91,9 @@ ${PLAN.map((partie, k) => `<section class="partie" style="--v:${partie.c}"><div 
     const bouton = (attr, mots) => `<a class="btn" ${attr}><span class="couv">${mots}${fleche}</span></a>`;
     const creux = (attr, mots) => `<a class="btn creux" ${attr}><span class="couv">${mots}</span></a>`;
     const fin = l
-      ? `<div class="vitrail"></div><h2>${x.fini}</h2><div class="memo"><h3>${x.retenir}</h3><p>${l[lang][2]}</p></div><p class="actions">${nx && nx !== l ? bouton(versPlan(nx), `${x.prochaine}${lang === 'fr' ? ' ' : ''}: ${nx[lang][0]}`) : ''}${creux('href="plan.html"', x.plan)}</p><p><button class="annuler">${x.annuler}</button></p>`
-      : `<h2>${x.fin}</h2><p class="actions">${apres ? bouton(versLivre(apres), `${x.suivant}${lang === 'fr' ? ' ' : ''}: ${nom(apres)}`) : ''}${creux('href="bible.html#rayons"', x.tous)}</p>`;
-    return `<div class="entete"><div class="wrap">${l ? `<p class="etape">${x.lecture.replace('#', rang).replace('@', liste.length)}</p>` : ''}<h1>${l ? l[lang][0] : nom(code)}</h1><p class="lead">${l ? l[lang][1] : L[lang][1]}</p><p class="ref">${l ? `${etendue(code, de, a)}, ${minutes(l)} min. <a href="lire.html?livre=${code}">${x.entier}</a>` : nbCh(code) + (long ? `. <a href="lire.html?livre=${long}">${x.long}</a>` : '')}</p><p class="actions reprise" hidden></p></div></div>
+      ? `<div class="vitrail"></div><h2>${x.fini}</h2><div class="memo"><h3>${x.retenir}</h3><p>${l[lang][2]}</p></div><p class="actions">${nx && nx !== l ? bouton(versPlan(nx), `${x.prochaine}${lang === 'fr' ? ' ' : ''}: ${nx[lang][0]}`) : ''}${creux('href="plan"', x.plan)}</p><p><button class="annuler">${x.annuler}</button></p>`
+      : `<h2>${x.fin}</h2><p class="actions">${apres ? bouton(versLivre(apres), `${x.suivant}${lang === 'fr' ? ' ' : ''}: ${nom(apres)}`) : ''}${creux('href="bible#rayons"', x.tous)}</p>`;
+    return `<div class="entete"><div class="wrap">${l ? `<p class="etape">${x.lecture.replace('#', rang).replace('@', liste.length)}</p>` : ''}<h1>${l ? l[lang][0] : nom(code)}</h1><p class="lead">${l ? l[lang][1] : L[lang][1]}</p><p class="ref">${l ? `${etendue(code, de, a)}, ${minutes(l)} min. <a href="lire?livre=${code}">${x.entier}</a>` : nbCh(code) + (long ? `. <a href="lire?livre=${long}">${x.long}</a>` : '')}</p><p class="actions reprise" hidden></p></div></div>
 <article class="papier" style="--c:${genre(code)[0]}"><div class="texte"><p class="attente">${x.attente}</p></div><p class="source" hidden>${x.source}</p></article>
 <section class="fin wrap" hidden>${fin}</section>
 <div class="outils" role="toolbar"><i class="jauge" aria-hidden="true"></i><button data-va="-1" aria-label="${x.prec}">‹</button><select aria-label="${x.choisir}">${Array.from({ length: a - de + 1 }, (_, i) => `<option value="${de + i}">${mot()} ${de + i}</option>`).join('')}</select><button data-va="1" aria-label="${x.suiv}">›</button><span></span><button data-taille="-1" aria-label="${x.moins}">A<small>−</small></button><button data-taille="1" aria-label="${x.plus}">A<small>+</small></button></div>`;
@@ -110,7 +110,7 @@ ${PLAN.map((partie, k) => `<section class="partie" style="--v:${partie.c}"><div 
     async function charger() {
       texte.innerHTML = `<p class="attente">${x.attente}</p>`;
       let chs;
-      try { const r = await fetch(`bible/${lang}/${code}.json`); if (!r.ok) throw 0; chs = await r.json(); }
+      try { const r = await fetch(`textes/${lang}/${code}.json`); if (!r.ok) throw 0; chs = await r.json(); }
       catch { texte.innerHTML = `<p class="attente">${x.erreur} <button>${x.encore}</button></p>`; texte.querySelector('button').onclick = charger; return; }
       // le numéro du premier verset laisse sa place à la lettrine
       texte.innerHTML = chs.slice(de - 1, a).map((h, i) => `<section class="chap"><h2 id="ch${de + i}">${mot()} ${de + i}</h2>${h.replace(/<p( class=\w+)?><b>1<\/b>/, (_, k) => `<p class="deb${k ? ' ' + k.slice(7) : ''}">`)}</section>`).join('');

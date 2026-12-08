@@ -1,4 +1,4 @@
-// Le livre des prières. Les versets viennent des textes du dossier bible/.
+// Le livre des prières. Les versets viennent des textes du dossier textes/.
 T.fr.nav.prieres = "Prières";
 T.fr.pages.prieres = {
  "title": "Prières et versets pour les moments durs, Rosace",
@@ -1592,9 +1592,9 @@ const Prieres = {
     const numeros = ns => `<ul class="numeros">${ns.map(([n, h, q]) => `<li><a href="${h}"${h[0] === 'h' ? ' target="_blank" rel="noopener"' : ''}>${n}</a><span>${q}</span></li>`).join('')}</ul>`;
     return `<div class="entete"><div class="wrap"><h1>${p.h1}</h1><p class="lead">${p.lead}</p></div></div>
 <div class="wrap prieres"><section><h2>${p.dur}</h2><p class="doux">${p.durTxt}</p><div class="cierges">${p.sujets.map(([id, n], i) => `<button class="cierge" aria-expanded="false" aria-controls="s-${id}" style="--h:${54 + i * 29 % 34}px"><span class="cire" aria-hidden="true"><i></i></span><b>${n}</b></button>`).join('')}</div>
-<div class="feuilles">${p.sujets.map(([id, n, mots, pri, pas, vs, ns]) => `<article class="feuillet" id="s-${id}" tabindex="-1" hidden><h3>${n}</h3><p class="mots-doux">${mots}</p><h4>${p.versets}</h4>${vs.map(([c, ch, a, b, x]) => `<blockquote><p>${x}</p><cite><a href="lire.html?livre=${c}&ch=${ch}">${c === 'PSA' ? t.pages.lire.psaume : LIVRES[c][lang][0]} ${ch}${deux}${a}${b > a ? '-' + b : ''}</a></cite></blockquote>`).join('')}<div class="cote"><div><h4>${p.priere}</h4><p class="oraison">${pri}</p></div><div><h4>${p.pas}</h4><p>${pas}</p>${numeros(ns)}</div></div></article>`).join('')}</div></section>
+<div class="feuilles">${p.sujets.map(([id, n, mots, pri, pas, vs, ns]) => `<article class="feuillet" id="s-${id}" tabindex="-1" hidden><h3>${n}</h3><p class="mots-doux">${mots}</p><h4>${p.versets}</h4>${vs.map(([c, ch, a, b, x]) => `<blockquote><p>${x}</p><cite><a href="lire?livre=${c}&ch=${ch}">${c === 'PSA' ? t.pages.lire.psaume : LIVRES[c][lang][0]} ${ch}${deux}${a}${b > a ? '-' + b : ''}</a></cite></blockquote>`).join('')}<div class="cote"><div><h4>${p.priere}</h4><p class="oraison">${pri}</p></div><div><h4>${p.pas}</h4><p>${pas}</p>${numeros(ns)}</div></div></article>`).join('')}</div></section>
 <aside class="secours"><h2>${p.aideT}</h2><p>${p.aide}</p>${numeros(p.num)}</aside>
-<section class="livret"><h2>${p.tous}</h2><div class="conseils"><h2>${p.comment}</h2><ul>${p.commentTxt.map(x => `<li>${x}</li>`).join('')}</ul></div>${p.prieres.map(([h, d, ps]) => `<div class="groupe"><div><h3>${h}</h3>${d ? `<p>${d}</p>` : ''}</div><div>${ps.map(([n, q, ls]) => `<details><summary>${n}</summary><p class="quoi">${q}</p><p class="oraison">${ls.join('<br>')}</p>${Compte.boutonFav('p:' + n, n, 'prieres.html', t.pages.compte)}</details>`).join('')}</div></div>`).join('')}</section></div>`;
+<section class="livret"><h2>${p.tous}</h2><div class="conseils"><h2>${p.comment}</h2><ul>${p.commentTxt.map(x => `<li>${x}</li>`).join('')}</ul></div>${p.prieres.map(([h, d, ps]) => `<div class="groupe"><div><h3>${h}</h3>${d ? `<p>${d}</p>` : ''}</div><div>${ps.map(([n, q, ls]) => `<details><summary>${n}</summary><p class="quoi">${q}</p><p class="oraison">${ls.join('<br>')}</p>${Compte.boutonFav('p:' + n, n, 'prieres', t.pages.compte)}</details>`).join('')}</div></div>`).join('')}</section></div>`;
   },
   go() {
     const cs = [...document.querySelectorAll('.cierge')];
