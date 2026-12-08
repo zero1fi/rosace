@@ -135,6 +135,7 @@ ${PLAN.map((partie, k) => `<section class="partie" style="--v:${partie.c}"><div 
         r.querySelector('button').onclick = () => va(vu);
       }
       suivre();
+      Carnet.pret({ texte, code, lang });
     }
 
     // où en est la lecture

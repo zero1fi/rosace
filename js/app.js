@@ -18,12 +18,12 @@
   const img = (k, alt, w = 960, lazy = true) => `<img src="${imgUrl(k, w)}" alt="${alt}"${lazy ? ' loading="lazy"' : ''} decoding="async" style="object-position:${IMG[k][3] || '50% 50%'}">`;
   const paint = (k, what) => `${t.painting} ${IMG[k][1]}, ${what}`.replace(/"/g, '');
 
-  const livre = (id, name) => { const c = TOUS.find(c => c.id === id); return `data-livre="${name}" data-id="${id}" data-cuir="${c ? c.cuir : ({ plan: '#14474d', prieres: '#7a3a12' })[id] || '#4a3018'}"${id === 'prieres' ? ` data-lettre="${t.nav.prieres[0]}" data-note="${t.pages.prieres.dur}"` : ''}${id === 'plan' ? ` data-lettre="1" data-note="${t.pages.plan.complet}"` : ''}${c ? ` data-img="${imgUrl(c.img, 330)}" data-grand="${imgUrl(c.img, 1280)}" data-cadre="${IMG[c.img][3] || '50% 50%'}"` : ''}`; };
-  const link = (id, name) => `<li style="--c:${TOUS.find(c => c.id === id)?.cuir || ({ plan: '#14474d', prieres: '#7a3a12' })[id] || '#4a3018'}"><a class="volume" href="${id}.html" ${livre(id, name)}${id === page ? ' aria-current="page"' : ''}><span class="v-dos"><span>${name}</span></span><span class="v-corps" aria-hidden="true"><span class="v-page"></span><span class="v-plat">${Schemas.logo()}</span></span></a></li>`;
+  const livre = (id, name) => { const c = TOUS.find(c => c.id === id); return `data-livre="${name}" data-id="${id}" data-cuir="${c ? c.cuir : ({ plan: '#14474d', prieres: '#7a3a12', parvis: '#4c5a2a', compte: '#7d5a14' })[id] || '#4a3018'}"${id === 'prieres' ? ` data-lettre="${t.nav.prieres[0]}" data-note="${t.pages.prieres.dur}"` : ''}${id === 'plan' ? ` data-lettre="1" data-note="${t.pages.plan.complet}"` : ''}${id === 'parvis' || id === 'compte' ? ` data-style="reperes" data-titre="${t.pages[id].h1}" data-lead="${t.pages[id].lead}" data-lettre="${t.pages[id].h1[0]}" data-note="Rosace"` : ''}${c ? ` data-img="${imgUrl(c.img, 330)}" data-grand="${imgUrl(c.img, 1280)}" data-cadre="${IMG[c.img][3] || '50% 50%'}"` : ''}`; };
+  const link = (id, name) => `<li style="--c:${TOUS.find(c => c.id === id)?.cuir || ({ plan: '#14474d', prieres: '#7a3a12', parvis: '#4c5a2a', compte: '#7d5a14' })[id] || '#4a3018'}"><a class="volume" href="${id}.html" ${livre(id, name)}${id === page ? ' aria-current="page"' : ''}><span class="v-dos"><span>${name}</span></span><span class="v-corps" aria-hidden="true"><span class="v-page"></span><span class="v-plat">${Schemas.logo()}</span></span></a></li>`;
   // des livres anonymes pour remplir les étagères
   const rang = (n, g) => { const al = () => (g = g * 16807 % 2147483647) / 2147483647, cu = ['#7a5a35', '#5c1f24', '#8a6236', '#3a2415', '#22345f', '#6b4a22', '#1d4a3a', '#9a7444', '#432a5e']; return `<div class="rang" aria-hidden="true">${Array.from({ length: n }, () => `<i class="${['', 'f2', 'f3'][Math.floor(al() * 3)]}" style="--c:${cu[Math.floor(al() * cu.length)]};width:${12 + Math.floor(al() * 15)}px;height:${Math.floor(66 + al() * 34)}%"></i>`).join('')}</div>`; };
   const logo = `<a class="logo" href="index.html" aria-label="${t.home}">${Schemas.logo()}<span>Rosace</span></a>`;
-  const header = `<a class="skip" href="#contenu">${t.skip}</a><header class="top"><div class="barre">${logo}${rang(26, 11)}<button class="burger" aria-expanded="false" aria-controls="menu">${t.menu}</button><nav id="menu" aria-label="${t.menuLabel}"><ul>${TOUS.map(c => link(c.id, c.name)).join('')}${link('plan', t.nav.plan)}${link('prieres', t.nav.prieres)}${link('reperes', t.nav.reperes)}</ul></nav>${rang(4, 77)}</div></header>`;
+  const header = `<a class="skip" href="#contenu">${t.skip}</a><header class="top"><div class="barre">${logo}${rang(26, 11)}<button class="burger" aria-expanded="false" aria-controls="menu">${t.menu}</button><nav id="menu" aria-label="${t.menuLabel}"><ul>${TOUS.map(c => link(c.id, c.name)).join('')}${link('plan', t.nav.plan)}${link('prieres', t.nav.prieres)}${link('reperes', t.nav.reperes)}${link('parvis', t.nav.parvis)}${link('compte', t.nav.compte)}</ul></nav>${rang(4, 77)}</div></header>`;
   const footer = `<footer>${rang(130, 5)}<div class="socle"><div class="wrap"><div class="plaque">${logo}</div><p>${t.foot}</p><a class="etiquette" href="reperes.html#credits">${t.footLink}</a></div></div></footer>`;
 
   const passage = (c, ch, a, b, nu) => { const nom = `${c === 'PSA' ? t.pages.lire.psaume : LIVRES[c][lang][0]} ${ch}${lang === 'fr' ? ', ' : ':'}${a}${b > a ? '-' + b : ''}`; return nu ? nom : `<a href="lire.html?livre=${c}&ch=${ch}&v=${a}-${b}">${nom}</a>`; };
@@ -56,6 +56,8 @@
   } else if (page === 'lire') main = Lecture.htmlLire();
   else if (page === 'prieres') main = Prieres.html(t, lang);
   else if (page === 'plan') main = Lecture.htmlPlan();
+  else if (page === 'compte') main = PageCompte.html(t);
+  else if (page === 'parvis') main = Parvis.html(t);
   else {
     const rang = chap ? (idx < 0 ? PLUS : CHAPS) : [], r = rang.indexOf(chap), pv = rang[r - 1] || (idx < 0 && CHAPS.at(-1)), nx = rang[r + 1] || (idx < 0 ? { href: 'prieres.html', name: t.nav.prieres, img: 'bougie' } : PLUS[0]);
     const a = (c, w, k) => `<a class="${k}" href="${c.href}">${c.img ? img(c.img, '') : ''}<small>${w}</small><b>${c.name}</b></a>`;
@@ -85,6 +87,9 @@
   if (page === 'lire') Lecture.lire();
   if (page === 'prieres') Prieres.go();
   if (page === 'questions') Questions.go(t);
+  Compte.demarrer();
+  if (page === 'compte') PageCompte.go(t, lang);
+  if (page === 'parvis') Parvis.go(t, lang);
   if (page === 'annee') Annee.go();
   if (page === 'marie') Chapelet.go(t, passage);
   const scene = document.querySelector('.nef');

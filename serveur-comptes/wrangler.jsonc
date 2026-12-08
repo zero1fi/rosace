@@ -1,0 +1,12 @@
+{
+  "name": "rosace-comptes",
+  "main": "index.js",
+  "compatibility_date": "2026-11-01",
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "d1_databases": [{ "binding": "BASE", "database_name": "rosace", "database_id": "44d2b489-3fbb-47d1-8828-89f089c961ab" }],
+  "durable_objects": { "bindings": [{ "name": "PARVIS", "class_name": "Parvis" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Parvis"] }],
+  "ratelimits": [{ "name": "RYTHME", "namespace_id": "4174", "simple": { "limit": 120, "period": 60 } }],
+  "triggers": { "crons": ["17 3 * * *"] }
+}
